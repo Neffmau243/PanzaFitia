@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#141b2a",
+                    "secondary-fixed": "#ffdbce",
+                    "background": "#f8fafb",
+                    "secondary-container": "#fe5f00",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdbc8",
+                    "surface": "#f8fafb",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-bright": "#f8fafb",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f4f5",
+                    "on-tertiary-container": "#db6800",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#c0c6da",
+                    "primary": "#040a18",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e6e8e9",
+                    "outline-variant": "#c6c6cc",
+                    "secondary-fixed-dim": "#ffb599",
+                    "on-secondary-fixed-variant": "#7f2b00",
+                    "on-surface-variant": "#45474c",
+                    "inverse-surface": "#2e3132",
+                    "on-tertiary-fixed-variant": "#753400",
+                    "on-background": "#191c1d",
+                    "primary-container": "#1a2130",
+                    "tertiary-fixed-dim": "#ffb68b",
+                    "outline": "#76777d",
+                    "surface-container": "#eceeef",
+                    "secondary": "#a63b00",
+                    "primary-fixed-dim": "#c0c6da",
+                    "primary-fixed": "#dce2f7",
+                    "inverse-on-surface": "#eff1f2",
+                    "on-secondary-fixed": "#370e00",
+                    "on-primary-container": "#81889b",
+                    "error": "#ba1a1a",
+                    "tertiary": "#180600",
+                    "on-surface": "#191c1d",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d8dadb",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary-container": "#3b1700",
+                    "on-secondary-container": "#521900",
+                    "on-primary-fixed-variant": "#404757",
+                    "surface-tint": "#575e70",
+                    "on-tertiary-fixed": "#321200",
+                    "teal-accent": "#008080",
+                    "teal-container": "#e0f2f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "xl": "64px",
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "lg": "40px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Outfit"],
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Outfit"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "display": ["Outfit"],
+                    "headline-lg-mobile": ["Outfit"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8fafb;
+            color: #191c1d;
+        }
+        .step-active {
+            background-color: #040a18;
+            color: #ffffff;
+        }
+        .step-inactive {
+            background-color: #eceeef;
+            color: #45474c;
+        }
+        .step-line {
+            height: 2px;
+            background-color: #eceeef;
+            flex-grow: 1;
+            margin: 0 12px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(26, 33, 48, 0.1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top Navigation Bar (Shared Component Strategy) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-surface shadow-[0_4px_20px_0_rgba(4,10,24,0.04)]">
+<div class="flex items-center gap-2">
+<span class="font-display text-headline-md font-bold text-primary">Panza</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<img alt="User profile avatar" class="w-full h-full object-cover rounded-full" data-alt="A professional studio portrait of a modern, health-conscious man in his early 30s with a clean-shaven face and confident expression. The lighting is soft and high-key, following a pristine light-mode aesthetic with a neutral background. The image has a crisp, high-resolution quality consistent with a premium tech application user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRgEHmULucYhFFFo8xVWJD51sdZwYpkrDRt1emronWK2J6cITjde4ZXQCqVze-_2wz8X5epWMpjov68T5bFwM2h5VIs0-_ZkNGSSZlnZhkKJfqLb3IFcSnM_LQE79NIzlixqUckIuNflwgXGe6Eowt3lzJJEICXxuiZAY0WnY6gCl1j6ioBLJ86XLVblKQAc0htxu2f66oXDpvSlu02tGy9rNtTep6rrXpJPv1jwaZemLEYxB67biz3p-QKEMynQWicbqWUrgJTeKy"/>
+</div>
+</div>
+</header>
+<main class="mt-20 min-h-screen flex flex-col items-center px-margin-mobile md:px-margin-desktop py-xl">
+<!-- Onboarding Progress Stepper -->
+<div class="w-full max-w-2xl flex items-center justify-between mb-xl">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full flex items-center justify-center font-bold font-label-lg text-label-lg bg-primary text-on-primary shadow-lg ring-4 ring-primary/10 transition-all duration-300">1</div>
+<div class="step-line bg-primary/20"></div>
+</div>
+<div class="flex items-center flex-1">
+<div class="w-10 h-10 rounded-full flex items-center justify-center font-bold font-label-lg text-label-lg step-active">2</div>
+<div class="step-line"></div>
+</div>
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full flex items-center justify-center font-bold font-label-lg text-label-lg step-inactive">3</div>
+</div>
+</div>
+<div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Profile Overview Card (Left Column) -->
+<div class="md:col-span-4 space-y-md">
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10 text-center">
+<div class="w-24 h-24 mx-auto mb-md relative">
+<img alt="User profile avatar" class="w-full h-full object-cover rounded-full ring-4 ring-background" data-alt="A high-quality close-up portrait of a fitness-oriented individual with a bright, welcoming smile. The lighting is professional and airy, reflecting a clean health and wellness aesthetic. The background is a soft, out-of-focus modern apartment interior that enhances the premium feel of the user's personal profile card." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChR5xunV5LLRy3J-1lZu4SNnUTUxjmuOgFCOGiql-b5fBNkMYqi9zYNv4DXhEVQ8ZNNvpICgGYOqHDFNPYjfPOohVsPfEHl60oHd8UhEx05FxRBKqzezOva4uOgESIqQIthoGAH9enyGBjiw293ywD1OMfT_J9bSBblv6XyiM_rmL8-lHfEiiUJXEw-gQvIGyeqTKmsDO-K0v5JNdl_yIXilgZWUWGWWjsWE_jH3CiSoeEgqA59levYsvdgPl7RrLv7ZPgQzG6cRX0"/>
+<div class="absolute bottom-0 right-0 bg-secondary rounded-full p-1.5 border-4 border-surface shadow-sm cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[16px] text-on-primary" data-icon="edit">edit</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">Julian Sterling</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">julian.s@precision.health</p>
+<div class="flex items-center justify-center gap-2 px-4 py-2 bg-teal-container text-teal-accent rounded-full w-fit mx-auto">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified_user">verified_user</span>
+<span class="font-label-lg text-label-lg">Performance Tier</span>
+</div>
+</div>
+<div class="bg-primary-container p-md rounded-xl text-on-primary shadow-xl">
+<h3 class="font-label-lg text-label-lg text-on-primary-container mb-sm">Current Progress</h3>
+<div class="flex justify-between items-end mb-2">
+<span class="font-headline-md text-headline-md">65%</span>
+<span class="font-label-sm text-label-sm opacity-70">Step 2 of 3</span>
+</div>
+<div class="w-full h-2 bg-on-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[65%] transition-all duration-700"></div>
+</div>
+<p class="mt-4 font-body-sm text-body-sm text-on-primary-container">We use your baseline data to calibrate our precision nutrition engine for your specific metabolic needs.</p>
+</div>
+</div>
+<!-- Form Content (Right Column) -->
+<div class="md:col-span-8">
+<div class="bg-surface-container-lowest p-lg md:p-xl rounded-xl shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10">
+<div class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Let's set your baseline</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Accurate measurements ensure your nutrition plan is as precise as your goals.</p>
+</div>
+<form class="space-y-md" id="baseline-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Height -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-primary" for="height">Height (cm)</label>
+<div class="relative">
+<input class="w-full bg-background border border-outline/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md" id="height" placeholder="180" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">cm</span>
+</div>
+</div>
+<!-- Weight -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-primary" for="weight">Weight (kg)</label>
+<div class="relative">
+<input class="w-full bg-background border border-outline/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md" id="weight" placeholder="75" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">kg</span>
+</div>
+</div>
+<!-- Age -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-primary" for="age">Age</label>
+<input class="w-full bg-background border border-outline/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md" id="age" placeholder="28" type="number"/>
+</div>
+<!-- Biological Sex -->
+<div class="space-y-2">
+<label class="font-label-lg text-label-lg text-primary" for="sex">Biological Sex</label>
+<div class="relative">
+<select class="w-full bg-background border border-outline/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none appearance-none transition-all font-body-md text-body-md cursor-pointer" id="sex">
+<option disabled="" selected="" value="">Select sex</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Prefer not to say</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Info Card -->
+<div class="bg-teal-container/40 border border-teal-accent/10 p-md rounded-lg flex gap-4 mt-8">
+<span class="material-symbols-outlined text-teal-accent" data-icon="info">info</span>
+<p class="font-body-sm text-body-sm text-teal-accent">
+<span class="font-bold">Why we ask:</span> Biological factors significantly impact Basal Metabolic Rate (BMR) and macro-nutrient absorption efficiency.
+                            </p>
+</div>
+<div class="pt-lg flex items-center justify-between">
+<button class="px-6 py-3 font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+                                Previous
+                            </button>
+<button class="bg-secondary text-on-primary px-10 py-3 rounded-lg font-label-lg text-label-lg hover:bg-secondary/90 transition-all active:scale-[0.98] shadow-md shadow-secondary/20 flex items-center gap-2" type="submit">
+                                Continue
+                                <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Footer Aesthetic -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-md opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<span class="font-label-sm text-label-sm">End-to-End Encryption</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="science">science</span>
+<span class="font-label-sm text-label-sm">Science-Backed Method</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_done">cloud_done</span>
+<span class="font-label-sm text-label-sm">Cloud Sync Enabled</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for form inputs
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+                input.parentElement.style.transition = 'transform 0.2s ease-out';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Simple form handling
+        document.getElementById('baseline-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Calculating...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Success!';
+                btn.classList.replace('bg-secondary', 'bg-teal-accent');
+                setTimeout(() => {
+                    alert('Data calibrated. Moving to the final step.');
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.replace('bg-teal-accent', 'bg-secondary');
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+</body></html>

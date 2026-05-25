@@ -1,0 +1,21 @@
+Runtime dependencies
+- fastapi: HTTP API framework.
+- uvicorn[standard]: ASGI server for local and production execution.
+- SQLAlchemy[asyncio]: async ORM and unit-of-work layer.
+- aiomysql: async MySQL driver used by SQLAlchemy.
+- alembic: database migrations.
+- pydantic / pydantic-settings: DTO validation and environment settings.
+- email-validator: EmailStr support for auth DTOs.
+- python-multipart: UploadFile multipart parsing for camera images.
+- python-jose[cryptography]: JWT signing and verification.
+- passlib[bcrypt] / bcrypt: password hashing.
+- httpx: async HTTP client for Groq, Cloudinary, USDA, Open Food Facts and optional nutrition APIs.
+- orjson: fast JSON responses.
+
+Development dependencies
+- pytest / pytest-asyncio: async tests.
+- aiosqlite: lightweight test database driver.
+- ruff: linting and formatting checks.
+
+Install
+python -m pip install -r requirements.txt

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panza | Nutrition History &amp; Recommendations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#141b2a",
+                        "secondary-fixed": "#ffdbce",
+                        "background": "#f8fafb",
+                        "secondary-container": "#fe5f00",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbc8",
+                        "surface": "#f8fafb",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8fafb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f5",
+                        "on-tertiary-container": "#db6800",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#c0c6da",
+                        "primary": "#040a18",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e6e8e9",
+                        "outline-variant": "#c6c6cc",
+                        "secondary-fixed-dim": "#ffb599",
+                        "on-secondary-fixed-variant": "#7f2b00",
+                        "on-surface-variant": "#45474c",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed-variant": "#753400",
+                        "on-background": "#191c1d",
+                        "primary-container": "#1a2130",
+                        "tertiary-fixed-dim": "#ffb68b",
+                        "outline": "#76777d",
+                        "surface-container": "#eceeef",
+                        "secondary": "#a63b00",
+                        "primary-fixed-dim": "#c0c6da",
+                        "primary-fixed": "#dce2f7",
+                        "inverse-on-surface": "#eff1f2",
+                        "on-secondary-fixed": "#370e00",
+                        "on-primary-container": "#81889b",
+                        "error": "#ba1a1a",
+                        "tertiary": "#180600",
+                        "on-surface": "#191c1d",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d8dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-container": "#3b1700",
+                        "on-secondary-container": "#521900",
+                        "on-primary-fixed-variant": "#404757",
+                        "surface-tint": "#575e70",
+                        "on-tertiary-fixed": "#321200",
+                        "teal-accent": "#008080",
+                        "coral-accent": "#FF7F50"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "xl": "64px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "lg": "40px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Outfit"],
+                        "label-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Outfit"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-bg {
+            background-color: #040a18;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-surface shadow-[0_4px_20px_0_rgba(4,10,24,0.04)]">
+<div class="flex items-center gap-8">
+<span class="font-display text-display font-bold text-primary">Panza</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant font-medium hover:bg-surface-container transition-colors px-3 py-1 rounded-lg" href="#">Dashboard</a>
+<a class="text-secondary font-bold border-b-2 border-secondary px-3 py-1" href="#">History</a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container transition-colors px-3 py-1 rounded-lg" href="#">Nutrition Search</a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-container transition-colors px-3 py-1 rounded-lg" href="#">Recommendations</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg font-label-lg flex items-center gap-2 hover:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="restaurant">restaurant</span>
+                Analyze Food
+            </button>
+<div class="p-2 text-secondary-container">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-outline-variant">
+<img alt="User profile avatar" data-alt="A professional headshot of a modern health-conscious woman with a warm, confident expression. The lighting is bright and high-key, suggesting a minimalist and clean studio environment. The aesthetic is tech-focused and premium, matching a high-end health and nutrition application's corporate modern visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyHj5GjcwzjIfU88AFQZRHtH_GT1aKqrluhdUEVXDzukAwh1TUf9yKBYxzd-uq1j-OekfF_MC6MF1j-EG9diwN9nQto_6uGMi88U2Y7oVPUpsdKPbXw920jhxPoXNIDG80fnHJBNU65rlzGDJl6HP2zQOCqC4Erri2EONLXtokmrAUEJngcioLFgYBEbg6g1-l2hG2sEo2IIdnmBT5KVG2T3Zr41V4eipPUggcRKFwkCDgekhcrUAC3YAFrklIUxqpO7m_ChCgYINF"/>
+</div>
+</div>
+</header>
+<!-- Sidebar (Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col py-8 z-40 border-r border-outline/10 bg-surface hidden lg:flex mt-20">
+<div class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary rounded-lg px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 bg-primary text-on-primary rounded-lg px-4 py-3 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-lg">History</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary rounded-lg px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-lg">Nutrition Search</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary rounded-lg px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-lg">Recommendations</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary rounded-lg px-4 py-3 hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-lg">Profile</span>
+</a>
+</div>
+<div class="px-6 pb-12">
+<div class="bg-secondary-fixed p-6 rounded-xl space-y-4">
+<p class="font-label-sm text-on-secondary-fixed-variant">GO PRO</p>
+<h4 class="font-headline-md text-on-secondary-fixed leading-tight">Unlock AI Meal Scanning</h4>
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-lg hover:scale-95 transition-transform">Upgrade Now</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 lg:ml-64 px-margin-mobile md:px-margin-desktop pb-20">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
+<div>
+<h1 class="font-display text-headline-lg text-primary">Nutrition History</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Reviewing your performance over the last 48 hours.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface border border-outline/20 px-4 py-2 rounded-lg font-label-lg text-primary hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                    Select Range
+                </button>
+<button class="bg-secondary-container text-white px-4 py-2 rounded-lg font-label-lg hover:bg-secondary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    Export PDF
+                </button>
+</div>
+</div>
+<!-- Bento Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Chronological History (8 Columns) -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Today Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-primary flex items-center gap-2">
+                            Today
+                            <span class="font-body-sm text-on-surface-variant font-normal bg-surface-container px-2 py-0.5 rounded-full">August 14</span>
+</h2>
+<span class="font-label-lg text-secondary">1,420 / 2,100 kcal</span>
+</div>
+<div class="space-y-4">
+<!-- Meal Card 1 -->
+<div class="bg-white rounded-xl shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10 p-5 flex items-center gap-6 group hover:border-secondary transition-colors cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img alt="Poached egg avocado toast" data-alt="A macro photograph of healthy avocado toast topped with perfectly poached eggs and red chili flakes on artisanal sourdough bread. The lighting is soft and natural, emphasizing textures of the food. The composition is clean and minimalist, echoing a high-end culinary lifestyle and precision nutrition brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBoM_9_rfBKtjKelMBJ68gdsgPE82u1LDialIhasjZej7c3zXPshnHy2Qe7ZYBEgPwDhVTGz6j1DGcOskq2ErsrbZBOo8T9XaNJgVofdjmTtSTCHm99AbgiKu_P6T-vutsQf7eCZZ_oEejOpTKKW0mcyM89vgQUiOh59VyaeuYB1e0wA2mN92SSiadbGQaJH0tcJ0O4oEJd2tkfDjF4jBzz7r_NPmjkReNVBUNoD_6ZNUHnif8cuulIXm0C18LL7f0sXz66zd16XHG"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-lg text-primary">Poached Egg &amp; Avocado Sourdough</h3>
+<p class="font-body-sm text-on-surface-variant">08:30 AM • Breakfast</p>
+</div>
+<span class="font-headline-md text-primary">450 <span class="text-sm font-normal text-on-surface-variant">kcal</span></span>
+</div>
+<div class="flex gap-4 mt-2">
+<span class="text-[10px] font-bold text-teal-accent uppercase tracking-wider">24g Prot</span>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-wider">32g Carb</span>
+<span class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-wider">18g Fat</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Meal Card 2 -->
+<div class="bg-white rounded-xl shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10 p-5 flex items-center gap-6 group hover:border-secondary transition-colors cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img alt="Quinoa power bowl" data-alt="A vibrant and colorful Mediterranean quinoa power bowl with roasted chickpeas, fresh cucumber, tomatoes, and a light lemon-tahini drizzle. Set on a clean, bright white background with sharp, modern shadows. The energy of the colors suggests freshness and high performance, consistent with the precision nutrition aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL8y0xjAniplXnE9--VoO6zjv9tZAYblk00HbhiYZFWqrmfhPpqqyccrtsDJuVzILmF5s9MD9VUFtBvEhwJkalXUr2HLDzgv2wq099B0Z4wxgX8SD4ZVzZhnLx4ZucbhYEbhViU60L7JMQQmhPGX6dEFIg27gAaKmmoXRo1cOFacwH-jRs5YeDQUNvQHsUsoP869vMUTKspcoMlwUMmNaVLlSxqAW9aJtGxS1S06gcoWuKtbR0XQbQUlQZQBVo9oNPCZhQY6E2D8a3"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-lg text-primary">Mediterranean Power Bowl</h3>
+<p class="font-body-sm text-on-surface-variant">01:15 PM • Lunch</p>
+</div>
+<span class="font-headline-md text-primary">620 <span class="text-sm font-normal text-on-surface-variant">kcal</span></span>
+</div>
+<div class="flex gap-4 mt-2">
+<span class="text-[10px] font-bold text-teal-accent uppercase tracking-wider">18g Prot</span>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-wider">75g Carb</span>
+<span class="text-[10px] font-bold text-on-tertiary-container uppercase tracking-wider">12g Fat</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Yesterday Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-primary flex items-center gap-2">
+                            Yesterday
+                            <span class="font-body-sm text-on-surface-variant font-normal bg-surface-container px-2 py-0.5 rounded-full">August 13</span>
+</h2>
+<span class="font-label-lg text-teal-accent">2,050 / 2,100 kcal</span>
+</div>
+<div class="space-y-4">
+<!-- Meal Card 3 -->
+<div class="bg-white rounded-xl shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10 p-5 flex items-center gap-6 opacity-80 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 grayscale hover:grayscale-0 transition-all">
+<img alt="Grilled Salmon" data-alt="A beautifully plated piece of grilled Atlantic salmon with a crisp skin, served alongside asparagus spears and lemon wedges. The scene is lit with professional high-contrast lighting, highlighting the moist texture of the fish. The mood is sophisticated and emphasizes the premium nature of precision nutrition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB586TF3HjQagZIoXlawH31V4EhJY2xOc_Z1kaYnFs2-UMaTH7fUS31YocGfVWq3TFmjX-hxK-9LzZ4ziLeyhcKAseFs-jRDzA3z4Kacw3kQc-uGEdCIHVRKcD1vDTDWY1rYh8NtNwvkmg7SUpP3YqcUX5bcYFfbwCj-nKcpzDSA1g4SF0o1mFbeGZ3BxiOnJqqp6Wd0ogbaYJ8L2rLW5yw_T3JV9GaR15R7sHhU53JOk4A0mpODbdodDmoYPost2QhX7myIBrZTSJi"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-lg text-primary">Grilled Miso Salmon &amp; Greens</h3>
+<p class="font-body-sm text-on-surface-variant">07:45 PM • Dinner</p>
+</div>
+<span class="font-headline-md text-primary">580 <span class="text-sm font-normal text-on-surface-variant">kcal</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Recommendations & Summary (4 Columns) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Daily Balance Mini-Summary -->
+<div class="bg-white rounded-xl shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10 p-6">
+<h3 class="font-headline-md text-primary mb-6">Daily Balance</h3>
+<div class="space-y-6">
+<!-- Calories -->
+<div class="space-y-2">
+<div class="flex justify-between font-label-lg">
+<span class="text-primary">Calories</span>
+<span class="text-on-surface-variant">1,420 / 2,100</span>
+</div>
+<div class="h-3 w-full bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full transition-all duration-1000" style="width: 68%;"></div>
+</div>
+</div>
+<!-- Protein -->
+<div class="space-y-2">
+<div class="flex justify-between font-label-lg">
+<span class="text-primary">Protein</span>
+<span class="text-on-surface-variant">64g / 140g</span>
+</div>
+<div class="h-3 w-full bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-teal-accent rounded-full transition-all duration-1000" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Fiber -->
+<div class="space-y-2">
+<div class="flex justify-between font-label-lg">
+<span class="text-primary">Fiber</span>
+<span class="text-on-surface-variant">12g / 30g</span>
+</div>
+<div class="h-3 w-full bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-coral-accent rounded-full transition-all duration-1000" style="width: 40%;"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 border border-primary text-primary font-label-lg rounded-lg hover:bg-primary hover:text-white transition-all">
+                        View Detailed Insights
+                    </button>
+</div>
+<!-- AI Suggested Activities -->
+<div class="bg-primary-container text-white rounded-xl shadow-xl p-6 relative overflow-hidden">
+<!-- Background Decor -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary rounded-full opacity-10 blur-3xl"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-headline-md">AI Suggested Activities</h3>
+</div>
+<div class="space-y-6">
+<!-- Suggestion 1 -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="self_improvement">self_improvement</span>
+</div>
+<span class="font-label-lg">15-min Power Yoga</span>
+</div>
+<span class="material-symbols-outlined text-white/40" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<p class="text-white/60 font-body-sm pl-13">Based on your lunch intake, a short session will help improve insulin sensitivity and digestion.</p>
+</div>
+<hr class="border-white/10"/>
+<!-- Suggestion 2 -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="fitness_center">fitness_center</span>
+</div>
+<span class="font-label-lg">Strength Training</span>
+</div>
+<span class="material-symbols-outlined text-white/40" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<p class="text-white/60 font-body-sm pl-13">Protein levels are optimal for muscle protein synthesis. Target 45-min upper body.</p>
+</div>
+<button class="w-full bg-secondary-container text-white py-3 rounded-lg font-label-lg mt-4 hover:brightness-110 active:scale-[0.98] transition-all">
+                                Log Activity
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface shadow-[0_-4px_20px_0_rgba(4,10,24,0.04)] h-16 flex items-center justify-around z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-[10px] font-bold">History</span>
+</button>
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white -mt-8 shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-bold">AI Tips</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for Progress Bars
+        window.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.h-full.transition-all');
+            bars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

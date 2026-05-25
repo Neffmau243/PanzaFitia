@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panza - Precision Nutrition Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#141b2a",
+                        "secondary-fixed": "#ffdbce",
+                        "background": "#f8fafb",
+                        "secondary-container": "#fe5f00",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbc8",
+                        "surface": "#f8fafb",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8fafb",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f5",
+                        "on-tertiary-container": "#db6800",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#c0c6da",
+                        "primary": "#040a18",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e6e8e9",
+                        "outline-variant": "#c6c6cc",
+                        "secondary-fixed-dim": "#ffb599",
+                        "on-secondary-fixed-variant": "#7f2b00",
+                        "on-surface-variant": "#45474c",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-fixed-variant": "#753400",
+                        "on-background": "#191c1d",
+                        "primary-container": "#1a2130",
+                        "tertiary-fixed-dim": "#ffb68b",
+                        "outline": "#76777d",
+                        "surface-container": "#eceeef",
+                        "secondary": "#a63b00",
+                        "primary-fixed-dim": "#c0c6da",
+                        "primary-fixed": "#dce2f7",
+                        "inverse-on-surface": "#eff1f2",
+                        "on-secondary-fixed": "#370e00",
+                        "on-primary-container": "#81889b",
+                        "error": "#ba1a1a",
+                        "tertiary": "#180600",
+                        "on-surface": "#191c1d",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d8dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-container": "#3b1700",
+                        "on-secondary-container": "#521900",
+                        "on-primary-fixed-variant": "#404757",
+                        "surface-tint": "#575e70",
+                        "on-tertiary-fixed": "#321200"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "xl": "64px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "lg": "40px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Outfit"],
+                        "label-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Outfit"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .circular-progress {
+            background: radial-gradient(closest-side, white 82%, transparent 80% 100%),
+                        conic-gradient(#fe5f00 calc(1200 / 2200 * 100%), #1a2130 0);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e3e4;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-surface shadow-[0_4px_20px_0_rgba(4,10,24,0.04)]">
+<div class="flex items-center gap-8">
+<span class="font-display text-display font-bold text-primary">Panza</span>
+<div class="hidden md:flex gap-6">
+<a class="font-label-lg text-label-lg text-secondary font-bold border-b-2 border-secondary h-20 flex items-center" href="#">Dashboard</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant font-medium hover:bg-surface-container transition-colors h-20 flex items-center px-2" href="#">History</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant font-medium hover:bg-surface-container transition-colors h-20 flex items-center px-2" href="#">Recommendations</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 rounded-full text-on-surface-variant hover:bg-surface-container transition-colors" data-icon="notifications">notifications</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-outline/10">
+<img alt="User profile avatar" data-alt="A professional studio portrait of a healthy, energetic young adult looking confidently at the camera. The lighting is soft and high-key, emphasizing a clean and modern tech aesthetic. The background is a minimalist, light-grey gradient that aligns with a sophisticated health and wellness platform's visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA14WxRtml_fsSNoBcsoJsb5dXJ386DfCWPQu3NQ83hDCKfNdt_PY6VHM1qE4CsoKa_fjfFwy8BzBBcjgkcGgO4zM-uc8yTPQYH2kZ_2nshhCmBoOLSGAjVbJ3c8764L2odxkZUdRKhusDmwT0ahPr0pt9R44O6b89uqC0bwWznlb66xvY2-duxtj08Dok4P86YwbTFv30Xmx2HaDiVs4hMgrj8IDHUAk6Tjo0HzV1G6AfmKSsDxa-PtjexB1k2UU-y18pLzqsaD_Hz"/>
+</div>
+</div>
+</nav>
+<!-- Side Navigation Shell (Hidden on Mobile) -->
+<aside class="fixed left-0 top-0 h-full w-64 flex flex-col py-8 z-40 border-r border-outline/10 bg-surface hidden md:flex pt-28">
+<div class="px-6 mb-8">
+<h2 class="font-display text-headline-md font-bold text-primary">Panza</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Precision Nutrition</p>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-4 bg-primary text-on-primary rounded-lg px-4 py-3 mx-2 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-lg text-label-lg">History</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-lg text-label-lg">Nutrition Search</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-lg text-label-lg">Recommendations</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-lg text-label-lg">Profile</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full bg-secondary-container text-on-primary font-bold py-3 rounded-xl shadow-lg active:scale-[0.98] transition-all">
+                Upgrade to Pro
+            </button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:ml-64 pt-24 px-margin-mobile md:px-margin-desktop pb-32">
+<!-- Header Section -->
+<header class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary">Daily Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your precision goals for today, Jan 24.</p>
+</header>
+<!-- Top Row: Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-lg">
+<!-- Central Calorie Focus (6 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10 flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-label-sm font-label-sm px-3 py-1 bg-secondary-fixed text-secondary rounded-full">Optimal Pace</span>
+</div>
+<div class="circular-progress w-64 h-64 rounded-full flex flex-col items-center justify-center transition-all duration-1000 ease-out">
+<span class="font-display text-display text-primary">1,200</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">of 2,200 kcal</span>
+</div>
+<div class="mt-8 grid grid-cols-3 gap-12 w-full max-w-md">
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">REMAINING</p>
+<p class="font-headline-md text-headline-md text-primary">1,000</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">BURNED</p>
+<p class="font-headline-md text-headline-md text-secondary">450</p>
+</div>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">NET</p>
+<p class="font-headline-md text-headline-md text-primary">750</p>
+</div>
+</div>
+</div>
+<!-- Macronutrient Breakdown (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_20px_0_rgba(4,10,24,0.04)] border border-outline/10">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Macronutrients</h3>
+<div class="space-y-8">
+<!-- Protein -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-lg text-label-lg text-primary">Protein</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">95g / 160g</span>
+</div>
+<div class="w-full h-3 bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-[#14b8a6] rounded-full" style="width: 59%"></div>
+</div>
+</div>
+<!-- Carbs -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-lg text-label-lg text-primary">Carbohydrates</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">120g / 220g</span>
+</div>
+<div class="w-full h-3 bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 54%"></div>
+</div>
+</div>
+<!-- Fats -->
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-lg text-label-lg text-primary">Fats</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">42g / 70g</span>
+</div>
+<div class="w-full h-3 bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 60%"></div>
+</div>
+</div>
+</div>
+<div class="mt-10 p-4 bg-surface-container-low rounded-lg border border-outline/5">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">"Your protein intake is 15% higher than yesterday. Keep it up for better muscle recovery."</p>
+</div>
+</div>
+</div>
+<!-- AI Coach Suggestions Section -->
+<section class="mb-lg">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+                    AI Coach Suggestions
+                </h2>
+</div>
+<div class="flex overflow-x-auto gap-gutter pb-4 custom-scrollbar">
+<!-- Card 1 -->
+<div class="min-w-[280px] bg-surface-container-lowest p-6 rounded-xl border border-outline/10 shadow-sm flex flex-col gap-4 group hover:border-secondary/30 transition-all">
+<div class="w-12 h-12 bg-secondary-fixed text-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="directions_walk">directions_walk</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-primary">Walk 20 mins</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">To optimize digestion after your recent lunch.</p>
+</div>
+<button class="mt-auto text-secondary font-label-lg text-left flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Mark Done <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] bg-surface-container-lowest p-6 rounded-xl border border-outline/10 shadow-sm flex flex-col gap-4 group hover:border-secondary/30 transition-all">
+<div class="w-12 h-12 bg-primary-fixed text-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-primary">Hydrate More</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">You're 600ml behind your hydration target for 3PM.</p>
+</div>
+<button class="mt-auto text-secondary font-label-lg text-left flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Logged <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[280px] bg-surface-container-lowest p-6 rounded-xl border border-outline/10 shadow-sm flex flex-col gap-4 group hover:border-secondary/30 transition-all">
+<div class="w-12 h-12 bg-tertiary-fixed text-tertiary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" data-icon="pill">pill</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-primary">Add Magnesium</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Based on your sleep data and low intake in meals.</p>
+</div>
+<button class="mt-auto text-secondary font-label-lg text-left flex items-center gap-1 group-hover:gap-2 transition-all">
+                        View Sources <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Recent Meals List -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-8">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Recent Meals</h3>
+<div class="bg-surface-container-lowest rounded-xl border border-outline/10 shadow-sm overflow-hidden">
+<!-- Meal Item -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors border-b border-outline/5 last:border-0">
+<img alt="Grilled Salmon Salad" class="w-16 h-16 rounded-lg object-cover" data-alt="A macro photography shot of a vibrant grilled salmon salad with avocado, cherry tomatoes, and fresh greens. The lighting is crisp and natural, highlighting the textures of the food. The background is a clean, neutral kitchen surface, conveying a sense of fresh, precision-prepared healthy eating for a high-performance lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARx4X7S-vaEvMbE6rqtB2ufZTtNzTjoyJAsYbUOZV-9sr9SpXaLgOBPkSG7JoFVnW4FyVIlVLQKjo5vXgjJItZJFY-F41xzxzscjDqwe9P9GfS3Gh_j3OeUspGpuOiV3a3Wya5lsTxdKwyxjtApmDNe8t2Rztl7S5E-3nJAFuveMow09CaRma8I6ba9m3ihWr9argievs3Ylpiq9FDycNBsAoV0eNmhDyEIttyfqK83ujaguVFXTdrsqLh5wcPDoFlh9vrH0PpW0oS"/>
+<div class="flex-1">
+<h5 class="font-label-lg text-label-lg text-primary">Grilled Salmon Salad</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lunch • 1:15 PM</p>
+</div>
+<div class="text-right">
+<p class="font-label-lg text-label-lg text-primary">480 kcal</p>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold text-[#14b8a6]">P: 35g</span>
+<span class="text-[10px] font-bold text-secondary-container">C: 12g</span>
+</div>
+</div>
+</div>
+<!-- Meal Item -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors border-b border-outline/5 last:border-0">
+<img alt="Greek Yogurt Bowl" class="w-16 h-16 rounded-lg object-cover" data-alt="A delicious Greek yogurt bowl topped with fresh blueberries, honey, and a sprinkle of granola. The composition is clean and minimalist, shot from a high-angle in soft morning light. The cool tones of the yogurt and berries are balanced by the warm honey, creating an appetizing and healthy visual in a modern kitchen setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJKe60caMi8HJxhzEu1aYZWT49yiONdEyzdK6tyQrj-fQiENXPfpWJgord2sVTGK8fL2zlpqhxvZgwBa9Tw-pxXjiuzp8aRXz3qOYDk-cStKqRpcltgndku0z8c4yuzEWbMF4T9iVwZrfbnttHj5Wf1FTReCxi-KgLhM81UN9DucHIV8dcPQx5CeVs1ATD-w7ynHARee4qi1Lcdltj88H89Mk13Vba1TAsHzWk5i0zXZKI7-DTmfzkiqYzAtKJkCQebZP-Rcof7_-q"/>
+<div class="flex-1">
+<h5 class="font-label-lg text-label-lg text-primary">Greek Yogurt Bowl</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Breakfast • 8:30 AM</p>
+</div>
+<div class="text-right">
+<p class="font-label-lg text-label-lg text-primary">320 kcal</p>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold text-[#14b8a6]">P: 22g</span>
+<span class="text-[10px] font-bold text-secondary-container">C: 28g</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Insights / Summary (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<div class="bg-primary text-on-primary p-6 rounded-xl shadow-lg">
+<p class="font-label-sm text-label-sm opacity-60 uppercase mb-4">Precision Score</p>
+<div class="flex items-center gap-4 mb-2">
+<span class="text-display font-display leading-none text-secondary-container">84</span>
+<div>
+<p class="font-label-lg text-label-lg">Exceptional</p>
+<p class="text-[12px] opacity-70">+4 pts from yesterday</p>
+</div>
+</div>
+<div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container" style="width: 84%"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline/10">
+<h4 class="font-label-lg text-label-lg text-primary mb-4">Streak</h4>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed border-2 border-surface-container-lowest flex items-center justify-center"><span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">bolt</span></div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed border-2 border-surface-container-lowest flex items-center justify-center"><span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">bolt</span></div>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed border-2 border-surface-container-lowest flex items-center justify-center"><span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">bolt</span></div>
+<div class="w-8 h-8 rounded-full bg-surface-container border-2 border-surface-container-lowest"></div>
+</div>
+<span class="font-headline-md text-headline-md text-primary">12 Days</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Floating Action Button (FAB) -->
+<button class="fixed bottom-margin-mobile right-margin-mobile md:bottom-margin-desktop md:right-margin-desktop bg-secondary-container text-on-primary flex items-center gap-3 px-6 py-4 rounded-full shadow-[0_8px_30px_rgb(254,95,0,0.4)] hover:scale-105 active:scale-[0.98] transition-all z-50">
+<span class="material-symbols-outlined" data-icon="photo_camera" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<span class="font-label-lg text-label-lg">Analyze Food</span>
+</button>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface shadow-[0_-4px_20px_0_rgba(4,10,24,0.04)] flex justify-around items-center h-20 px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Today</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px] font-bold">History</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-bold">Coach</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant opacity-60">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</nav>
+<script>
+        // Micro-interaction for Progress Circle
+        document.addEventListener('DOMContentLoaded', () => {
+            const circle = document.querySelector('.circular-progress');
+            if (circle) {
+                circle.style.opacity = '0';
+                circle.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    circle.style.transition = 'all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                    circle.style.opacity = '1';
+                    circle.style.transform = 'scale(1)';
+                }, 100);
+            }
+        });
+    </script>
+</body></html>
